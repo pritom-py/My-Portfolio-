@@ -2,8 +2,8 @@ import {expect,test} from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 test('navigation and optional routes',async ({page})=>{
   await page.goto('/',{waitUntil:'domcontentloaded'})
-  await expect(page.getByRole('heading',{level:1})).toContainText('intelligent systems')
-  await page.getByRole('link',{name:'Explore My Projects'}).click()
+  await expect(page.getByRole('heading',{level:1})).toContainText('Intelligent Solutions')
+  await page.getByRole('link',{name:'See Projects'}).click()
   await expect(page.getByRole('heading',{level:1})).toHaveText('Projects.')
   for(const path of ['/about','/skills','/experience','/lab','/blog','/contact']) {
     const response=await page.goto(path,{waitUntil:'domcontentloaded'})
@@ -17,7 +17,7 @@ test('navigation and optional routes',async ({page})=>{
   }
 })
 test('mobile menu and responsive widths',async ({page,browserName},info)=>{
-  for(const width of [320,375,390,430,768,1024,1280,1440,1920]) {
+  for(const width of [320,375,390,430,768,1024,1280,1440,1672,1920]) {
     await page.setViewportSize({width,height:900})
     await page.goto('/',{waitUntil:'domcontentloaded'})
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
@@ -31,13 +31,9 @@ test('mobile menu and responsive widths',async ({page,browserName},info)=>{
   await expect(menu).toBeFocused()
   await expect(menu).toHaveAttribute('aria-expanded','false')
 })
-test('diagram keyboard interaction and homepage accessibility',async ({page})=>{
+test('reduced-motion wave fallback and homepage accessibility',async ({page})=>{
   await page.goto('/',{waitUntil:'domcontentloaded'})
-  const database=page.getByRole('button',{name:'PostgreSQL'})
-  await database.focus()
-  await page.keyboard.press('Enter')
-  await expect(database).toHaveAttribute('aria-pressed','true')
-  await expect(page.getByText('Persists structured application records.')).toBeVisible()
+  await expect(page.locator('[data-wave=fallback]')).toBeVisible()
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
   expect(result.violations).toEqual([])
 })

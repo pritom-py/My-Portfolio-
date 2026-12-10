@@ -1,32 +1,23 @@
-# Test report
+# Emerald Intelligence verification
 
-Executed locally on Windows with Node.js 22.17.1, Next.js 16.5.1, Python 3.13.5 and Lighthouse 12.8.2.
+## Browser, build and backend checks
 
-| Check | Result |
-| --- | --- |
-| ESLint | Passed |
-| Strict TypeScript | Passed |
-| Next.js production build | Passed. The local build omitted SITE_URL and used localhost for the social image base. |
-| Playwright | 12 passed across Chromium, Firefox and WebKit. All four Chromium checks passed again after a final demo-label edit. |
-| FastAPI pytest | 10 passed. Starlette emitted a test-client dependency deprecation warning. |
-| Browser contact smoke | Passed with a local mock backend. Validated required fields, cross-origin rejection, proxy authentication, accepted delivery response and rate-limit feedback. |
-| Markdown rendering smoke | Passed with synthetic source. Verified outline links and anchors, highlighted code and rendered copy control. |
-| npm dependency audit | Zero known vulnerabilities reported by npm install. |
-| Python dependency audit | Zero known vulnerabilities after upgrading local pip to 26.3. The local editable application itself was excluded by pip-audit. |
+- ESLint, strict TypeScript and the Next.js production build completed. Build-time metadata used localhost because SITE_URL was unset.
+- Playwright passed 12 tests across Chromium, Firefox and WebKit. The suite covers navigation, 404s, the project archive and query persistence, source and contact links, resume download, mobile menu focus and Escape handling, reduced motion, and the absence of detected Axe A/AA homepage violations.
+- Homepage overflow checks covered 320, 375, 390, 430, 768, 1024, 1280, 1440, 1672 and 1920px.
+- A dedicated Chromium run captured the live renderer at three desktop sizes and exercised the pause button and simulated WebGL context loss. The comparison capture uses a fixed shader time. Tablet and mobile screenshots use the static reduced-motion presentation.
+- The FastAPI pytest suite passed 10 tests. Starlette emitted its test-client dependency deprecation warning. The integration uses a mock email provider for testing and requires live credentials for inbox verification.
+- npm reported zero known vulnerabilities after dependency installation. The Python runtime dependencies are unchanged from the previous audit.
 
-Playwright verified page navigation and 404s, archive filters and shareable URL state, case-study navigation, email and repository targets, resume download, reduced-motion keyboard controls, and absence of detected WCAG A/AA homepage violations with Axe. The homepage showed no horizontal overflow at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px in all three engines.
+The [visual comparison](VISUAL_COMPARISON.md) links all eleven browser screenshots. Physical-device GPU frame rates and real-user INP remain unmeasured.
 
-## Lighthouse
+## Lighthouse 12.8.2
 
-Local homepage audit against the production build. Scores are out of 100.
+Local Chrome audits of the production homepage.
 
 | Preset | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Desktop | 100 | 100 | 100 | 100 | 0.68 s | 0 | 18 ms |
-| Mobile | 81 | 100 | 100 | 100 | 3.04 s | 0 | 528 ms |
+| Desktop | 70 | 100 | 100 | 100 | 0.80 s | 0 | 924 ms |
+| Mobile | 62 | 100 | 100 | 100 | 3.32 s | 0 | 2,638 ms |
 
-Mobile performance and LCP missed the 95 and 2.5-second targets. Lighthouse lab data does not provide real-user INP. Live inbox delivery, real-user Core Web Vitals and search indexing require the deployed services.
-
-## Screenshot artifacts
-
-Full-page Chromium captures were inspected at [desktop 1440px](../test-results/final-chromium/portfolio-mobile-menu-and-responsive-widths-chromium/home-1440.png), [tablet 768px](../test-results/final-chromium/portfolio-mobile-menu-and-responsive-widths-chromium/home-768.png), and [mobile 390px](../test-results/final-chromium/portfolio-mobile-menu-and-responsive-widths-chromium/home-390.png). Raw [mobile](../test-results/lighthouse-mobile-final.json) and [desktop](../test-results/lighthouse-desktop-final.json) audits are in the local test results folder.
+Both performance scores missed the target above 90. Mobile LCP exceeded 2.5 seconds. CLS was within target. The source-map diagnostic reported one large minified script without a public source map. The local lab runs do not measure real-user INP or device GPU frame rates. Raw reports are in test-results/emerald-desktop.json and test-results/emerald-mobile.json.

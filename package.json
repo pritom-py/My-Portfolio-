@@ -10,6 +10,8 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "geist": "latest",
     "lucide-react": "latest",
     "motion": "latest",
@@ -18,6 +20,8 @@
     "react-dom": "latest",
     "react-markdown": "latest",
     "rehype-highlight": "latest",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
     "zod": "latest"
   },
   "devDependencies": {
@@ -26,6 +30,7 @@
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "latest",
     "typescript": "latest"

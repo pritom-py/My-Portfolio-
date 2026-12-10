@@ -1,10 +1,10 @@
 'use client'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
-import {Menu,X} from 'lucide-react'
-import {Github} from './github-icon'
+import {ArrowUpRight,Menu,X} from 'lucide-react'
+
 import {useEffect,useRef,useState} from 'react'
-import {navigation,profile} from '@/content/portfolio'
+import {navigation} from '@/content/portfolio'
 
 export function Nav() {
   const path = usePathname()
@@ -30,7 +30,7 @@ export function Nav() {
     document.addEventListener('keydown',close)
     return () => document.removeEventListener('keydown',close)
   },[open])
-  const links = navigation.map(({href,label}) => {
+  const links = [...navigation.filter(item => item.href !== "/lab"),{href:"/contact",label:"Contact"}].map(({href,label}) => {
     const active = href === '/' ? path === href : path === href || path.startsWith(href + '/')
     return <Link prefetch={false} key={href} href={href} aria-current={active ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
   })
@@ -39,9 +39,7 @@ export function Nav() {
       <Link prefetch={false} href="/" className="brand" aria-label="PS. Pritom Sarker home" onClick={() => setOpen(false)}>PS<span>.</span></Link>
       <nav className="desktop-nav" aria-label="Primary">{links}</nav>
       <div className="nav-actions">
-        {profile.github && <a className="icon-button" href={profile.github} aria-label="GitHub"><Github size={19}/></a>}
-        {profile.resume && <a className="icon-button" href={profile.resume}>Resume</a>}
-        <Link prefetch={false} className="button compact" href="/contact" onClick={() => setOpen(false)}>Let&apos;s Talk</Link>
+        <Link prefetch={false} className="button primary" href="/contact" onClick={() => setOpen(false)}>Hire Me <ArrowUpRight size={16}/></Link>
         <button ref={toggle} className="icon-button menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
       </div>
       <nav ref={menu} className="mobile-nav" id="mobile-nav" aria-label="Mobile primary" hidden={!open}>{links}</nav>

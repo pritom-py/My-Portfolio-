@@ -1,7 +1,5 @@
-# Obsidian Emerald — Engineering Edition
+# Emerald Intelligence
 
-Tokens live in app/globals.css. Near-black page backgrounds, slate surfaces and a controlled emerald accent create hierarchy. Geist Sans handles reading text. Geist Mono is reserved for diagram labels and technical metadata.
+The global palette uses deep blue-green, muted emerald borders, mint accents and white Geist text. CSS custom properties set the shared background, surfaces, borders, text colors and primary gradient. Tailwind processes the stylesheet. Existing routes share the floating navigation, footer, page headings, glass panels, focus rings and reduced-motion behavior.
 
-The desktop shell caps its content at 1280px. The hero uses a 12-column grid and stacks below 850px. The project archive and skills use two-column cards with a single column on small screens. Text uses the primary and secondary foreground tokens. The muted token is available for nonessential decoration.
-
-The hero SVG visualizes a client, REST API, Python service, persistence, inference and background jobs. Nodes have keyboard focus and update an accessible description. Continuous animation pauses outside the viewport, when the tab is hidden, and at reduced-motion or small-screen settings. CSS handles lightweight transitions and Motion animates populated archive layouts.
+The desktop composition is compact at 1672 × 941. Below 1100 pixels the feature layout becomes a two-column grid. At tablet and mobile widths the hero, statistics, technical cards and experience strip wrap without horizontal scrolling.

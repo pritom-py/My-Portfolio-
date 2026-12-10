@@ -1,18 +1,19 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import {ArrowDown,ArrowRight,ArrowUp,BrainCircuit,Database,Layers,Terminal,Zap} from 'lucide-react'
+import {ArrowDown,ArrowRight,Mail,BrainCircuit,Database,Layers,Terminal,Zap} from 'lucide-react'
 import {Github} from './github-icon'
-import {navigation,profile,skills,type Project} from '@/content/portfolio'
+import {profile,skills,type Project} from '@/content/portfolio'
 
 export const skillIcons = [Layers,BrainCircuit,Zap,Database]
 export function Footer() {
-  return <footer className="footer"><div className="shell">
-    <div className="footer-main"><div><Link prefetch={false} className="brand" href="/" aria-label="PS. Pritom Sarker home">PS<span>.</span></Link><p>Built with curiosity. Engineered with purpose.</p></div>
-    <nav aria-label="Footer">{navigation.map(item => <Link prefetch={false} key={item.href} href={item.href}>{item.label}</Link>)}<Link prefetch={false} href="/contact">Contact</Link></nav></div>
-    <div className="footer-bottom"><small>© {new Date().getFullYear()} {profile.name}</small><div>
-      {profile.github && <a href={profile.github}>GitHub</a>}{profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}{profile.email && <a href={'mailto:'+profile.email}>Email</a>}{profile.resume && <a href={profile.resume}>Resume</a>}
-      <a href="#top">Back to top <ArrowUp size={15}/></a>
-    </div></div>
+  return <footer className="footer"><div className="shell foot-row">
+    <div className="foot-identity"><Link prefetch={false} className="brand" href="/" aria-label="PS. Pritom Sarker home">PS<span>.</span></Link><p>Python Developer · Backend Engineer · ML Enthusiast</p></div>
+    <small>© {new Date().getFullYear()} {profile.name}</small>
+    <div className="foot-links">
+      {profile.github && <a href={profile.github} aria-label="GitHub"><Github/></a>}
+      {profile.linkedin && <a href={profile.linkedin} aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 8.5h4v13H4zM6 2.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM11 8.5h3.8v1.8a4.3 4.3 0 0 1 3.8-2c4 0 4.4 2.5 4.4 5.7v7.5h-4v-6.7c0-1.6-.1-3.3-2-3.3s-2.1 1.7-2.1 3.2v6.8H11z"/></svg></a>}
+      {profile.email && <a href={'mailto:'+profile.email} aria-label="Email"><Mail size={20}/></a>}
+    </div>
   </div></footer>
 }
 export function PageHeading({eyebrow,title,description}: {eyebrow: string;title: string;description?: string}) {

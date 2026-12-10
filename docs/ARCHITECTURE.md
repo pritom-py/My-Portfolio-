@@ -10,3 +10,7 @@ Contact uses a same-origin Next.js route with body-size, origin and schema check
 - POST /api/v1/contact accepts JSON name, email, subject, message and optional website with X-Portfolio-Secret.
 - It returns HTTP 202 when Resend accepts the email, 403 for invalid proxy authentication, 413 for excessive body size, 422 for invalid input, 429 when rate limited, 502 for provider failures and 503 for unavailable configuration.
 - Browser requests use POST /api/contact on the frontend. The FastAPI service does not grant browser CORS access.
+
+## Homepage visualization
+
+The homepage and its featured project cards are server-rendered. ParticleWave progressively loads a dedicated React Three Fiber scene. Only the decorative surface uses WebGL. The static procedural SVG keeps the visual available for reduced motion, initial rendering and unsupported devices. Project artwork uses small inline SVGs.

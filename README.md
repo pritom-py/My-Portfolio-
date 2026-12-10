@@ -1,6 +1,6 @@
 # Pritom Sarker — Developer portfolio
 
-A Next.js App Router portfolio for Python development, backend engineering, automation and applied AI. The interactive architecture illustration runs locally in the browser. A small FastAPI service handles contact inquiries when configured.
+A Next.js App Router portfolio for Python development, backend engineering, automation and applied AI. The reference-led Emerald Intelligence homepage includes a procedural WebGL particle wave with a static fallback. For a predictable capture, open /?wave=snapshot. A small FastAPI service handles contact inquiries when configured.
 
 ## Develop
 
@@ -27,4 +27,4 @@ The Playwright suite starts the production build and captures layouts at three v
     python -m pytest
     python -m uvicorn app.main:app
 
-Activate the virtual environment before installing. See [deployment](docs/DEPLOYMENT.md) and the [content checklist](docs/CONTENT_CHECKLIST.md).
+Activate the virtual environment before installing. See [deployment](docs/DEPLOYMENT.md), the [visual comparison](docs/VISUAL_COMPARISON.md), and the [content checklist](docs/CONTENT_CHECKLIST.md).

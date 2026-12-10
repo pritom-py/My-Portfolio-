@@ -1,27 +1,18 @@
-# Final completion report
+# Emerald Intelligence completion report
 
-## Implemented and verified locally
+## Implemented
 
-- Next.js App Router portfolio with Obsidian Emerald tokens, locally hosted Geist, a keyboard-operable SVG architecture explorer, responsive navigation and a custom 404.
-- Four source-backed case studies, three featured on the homepage. Search, category and technology filters, date/featured sorting, and shareable archive state.
-- About and skills pages, experience and education timeline, genuine public portrait and resume, and one documented engineering lab experiment.
-- Verified public GitHub, LinkedIn and email links. The selected repository integration requests public metadata with a one-hour revalidation window and retains source links on upstream errors.
-- Technical article route and draft gating, including a local rendering check of the article outline, syntax highlighting and copy control.
-- Contact proxy and FastAPI service with input validation, origin and proxy authentication checks, honeypot, rate limiting, and mocked provider acceptance and error tests. The contact page offers the existing direct email link.
-- Metadata, Open Graph image, favicon, sitemap, robots, structured data, security headers, CI checks and deployment instructions.
+- Rebuilt the homepage from the supplied 1672 × 941 reference. The composition includes a floating header, three-region hero, live 3D particle wave, three capability cards, seven technology tiles, illustrated project cards, experience strip and social footer.
+- Reused the verified portrait, downloadable resume, professional details, project archive, four technical case studies, experience and education, AI lab, and direct email contact. The internal routes share the revised colors and navigation.
+- Added a deterministic wave capture mode, responsive quality tiers, motion controls and automatic fallback. See ANIMATION_SYSTEM.md.
+- Retained server-side contact validation, rate limiting, secure provider configuration, SEO metadata and GitHub Actions.
 
-## Implemented and awaiting external verification
+## External dependencies
 
-- Resend acceptance and inbox delivery require a verified sender, API key, recipient and deployed proxy.
-- Canonical URLs and sitemap entries require SITE_URL at build time. Search indexing and field data require a public HTTPS deployment.
-- Cross-browser and Lighthouse results are in TEST_REPORT.md. Homepage screenshots were captured at 390px, 768px and 1440px.
+Live email delivery requires Resend and a deployed FastAPI service. The published contact email is available in the meantime. A public canonical URL requires SITE_URL at build time. The Git checkout has no configured remote and no authorized hosting destination was supplied.
 
-## Blocked by missing information or credentials
+## Content and visual differences
 
-- The blog is hidden from navigation until approved articles are supplied.
-- Forecasting, solar disaggregation and price-prediction entries need project evidence. Case studies use verified public detail and omit internal architecture, metrics and data without supporting evidence.
-- Public hosting and source push require a designated authorized destination. The local Git repository starts from the supplied empty workspace.
+The reference's sample counts and awards were replaced by factual capabilities. REST APIs fills the seventh stack slot because Docker proficiency lacks verified evidence. The blog stays out of navigation pending approved posts. Footer icons reflect verified accounts only. Original SVG illustrations represent the actual featured projects. The procedural wave uses its own geometry and changes shape during playback.
 
-## Optional follow-up
-
-Add additional approved project artifacts and a demonstration backed by a real model once the model and suitable sample data are available. See CONTENT_CHECKLIST.md.
+See VISUAL_COMPARISON.md for layout differences, TEST_REPORT.md for measured results, and CONTENT_CHECKLIST.md for remaining content questions.
