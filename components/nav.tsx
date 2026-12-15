@@ -1,10 +1,10 @@
 'use client'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
-import {ArrowUpRight,Menu,X} from 'lucide-react'
+import {ArrowUpRight,CodeXml,Menu,X} from 'lucide-react'
 
 import {useEffect,useRef,useState} from 'react'
-import {navigation} from '@/content/portfolio'
+import {navigation,profile} from '@/content/portfolio'
 
 export function Nav() {
   const path = usePathname()
@@ -30,13 +30,13 @@ export function Nav() {
     document.addEventListener('keydown',close)
     return () => document.removeEventListener('keydown',close)
   },[open])
-  const links = [...navigation.filter(item => item.href !== "/lab"),{href:"/contact",label:"Contact"}].map(({href,label}) => {
+  const links = navigation.filter(item => item.href !== "/lab").map(({href,label}) => {
     const active = href === '/' ? path === href : path === href || path.startsWith(href + '/')
     return <Link prefetch={false} key={href} href={href} aria-current={active ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
   })
   return <header className={scrolled || open ? 'header scrolled' : 'header'}>
     <div className="shell nav-row">
-      <Link prefetch={false} href="/" className="brand" aria-label="PS. Pritom Sarker home" onClick={() => setOpen(false)}>PS<span>.</span></Link>
+      <Link prefetch={false} href="/" className="brand" aria-label={profile.name+" home"} onClick={() => setOpen(false)}><CodeXml size={25} aria-hidden/>{profile.name}</Link>
       <nav className="desktop-nav" aria-label="Primary">{links}</nav>
       <div className="nav-actions">
         <Link prefetch={false} className="button primary" href="/contact" onClick={() => setOpen(false)}>Hire Me <ArrowUpRight size={16}/></Link>
