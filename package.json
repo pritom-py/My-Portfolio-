@@ -20,6 +20,7 @@
     "react-dom": "latest",
     "react-markdown": "latest",
     "rehype-highlight": "latest",
+    "simple-icons": "^16.41.0",
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0",
     "zod": "latest"
