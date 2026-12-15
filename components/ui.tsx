@@ -1,44 +1,74 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import {ArrowDown,ArrowRight,Mail,BrainCircuit,Database,Layers,Terminal,Zap} from 'lucide-react'
-import {Github} from './github-icon'
-import {profile,skills,type Project} from '@/content/portfolio'
+import {ArrowRight,ArrowUp,ArrowUpRight,CodeXml,Database} from 'lucide-react'
+import type {ReactNode} from 'react'
+import {navigation,profile, type Project} from '@/content/portfolio'
+import {HeroRain} from './hero-rain'
+import {HeroSignal,ResumeLinks,SocialLinks,WorkLink} from './portfolio-design'
 
-export const skillIcons = [Layers,BrainCircuit,Zap,Database]
 export function Footer() {
-  return <footer className="footer"><div className="shell foot-row">
-    <div className="foot-identity"><Link prefetch={false} className="brand" href="/" aria-label="PS. Pritom Sarker home">PS<span>.</span></Link><p>Python Developer · Backend Engineer · ML Enthusiast</p></div>
-    <small>© {new Date().getFullYear()} {profile.name}</small>
-    <div className="foot-links">
-      {profile.github && <a href={profile.github} aria-label="GitHub"><Github/></a>}
-      {profile.linkedin && <a href={profile.linkedin} aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 8.5h4v13H4zM6 2.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM11 8.5h3.8v1.8a4.3 4.3 0 0 1 3.8-2c4 0 4.4 2.5 4.4 5.7v7.5h-4v-6.7c0-1.6-.1-3.3-2-3.3s-2.1 1.7-2.1 3.2v6.8H11z"/></svg></a>}
-      {profile.email && <a href={'mailto:'+profile.email} aria-label="Email"><Mail size={20}/></a>}
+  return <footer className="footer"><div className="shell footer-layout">
+    <div>
+      <Link prefetch={false} className="brand" href="/" aria-label={profile.name+' home'}><CodeXml size={24} aria-hidden/>{profile.name}</Link>
+      <p>Python backend development, automation and applied AI.</p>
+      <a className="text-link" href={'mailto:'+profile.email}>{profile.email}</a>
     </div>
+    <nav aria-label="Footer">{navigation.map(item=><Link prefetch={false} href={item.href} key={item.href}>{item.label}</Link>)}</nav>
+    <SocialLinks/>
+    <div className="footer-bottom"><small>© {new Date().getFullYear()} {profile.name}. All rights reserved.</small><a href="#top">Back to top <ArrowUp size={15} aria-hidden/></a></div>
   </div></footer>
 }
-export function PageHeading({eyebrow,title,description}: {eyebrow: string;title: string;description?: string}) {
-  return <header className="page-heading"><p className="eyebrow"><span/>{eyebrow}</p><h1>{title}</h1>{description && <p className="lead">{description}</p>}</header>
+
+export function PageHeading({eyebrow,title,description,children,visual,kind='writing'}: {
+  eyebrow:string; title:string; description?:string; children?:ReactNode; visual?:ReactNode;
+  kind?:'skills'|'projects'|'experience'|'contact'|'writing'
+}) {
+  const lastSpace = title.lastIndexOf(' ')
+  return <header className="page-heading">
+    <HeroRain/>
+    <div className="page-heading-content">
+      <p className="eyebrow">{eyebrow}</p>
+      <h1>{lastSpace > 0 ? <>{title.slice(0,lastSpace)} <span className="gradient-text">{title.slice(lastSpace+1)}</span></> : title}</h1>
+      {description && <p className="lead">{description}</p>}
+      {children}
+    </div>
+    <div className="page-hero-visual">{visual ?? <HeroSignal kind={kind}/>}</div>
+  </header>
 }
+
 export function ContactCallout() {
-  return <section className="callout"><div><p className="eyebrow"><span/> Contact</p><h2>Let&apos;s build something meaningful.</h2><p>Backend engineering, intelligent automation and practical AI.</p></div><Link prefetch={false} className="button primary" href="/contact">Let&apos;s Talk <ArrowRight size={16}/></Link></section>
+  return <section className="callout panel" data-reveal><div><h2>Let’s build something useful.</h2><p>Backend engineering, automation and applied AI.</p></div><WorkLink href="/contact" primary>Let’s Talk</WorkLink></section>
 }
 export function ProfileLinks() {
-  return <>{profile.github && <a className="button" href={profile.github}><Github size={17}/> View GitHub</a>}{profile.resume && <><a className="button" href={profile.resume}>View Resume</a><a className="button" href={profile.resume} download><ArrowDown size={17}/> Download Resume</a></>}</>
-}
-export function Expertise() {
-  return <section className="expertise" aria-label="Core expertise">{skills.map((skill,index) => {
-    const Icon=skillIcons[index]
-    return <div key={skill.title}><Icon size={22}/><h2>{skill.title}</h2><p>{index === 0 ? skill.items.join(', ')+'.' : skill.summary}</p></div>
-  })}</section>
+  return <><a className="button" href={profile.github}>View GitHub</a><ResumeLinks/></>
 }
 export function ArchitectureSteps({nodes}:{nodes:readonly string[]}) {
   return <ol className="architecture-steps" aria-label="Architecture flow">{nodes.map(node=><li key={node}>{node}</li>)}</ol>
 }
-export function ProjectCard({project}: {project: Project}) {
+
+export function ProjectVisual({project}: {project:Project}) {
+  if(project.image) return <Image className="project-image" width={project.image.width} height={project.image.height} src={project.image.src} alt={project.image.alt} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"/>
+  const nodes = project.architecture?.slice(0,3) ?? project.stack.slice(0,3)
+  return <div className="project-diagram">
+    <div><Database size={15} aria-hidden/> Project architecture</div>
+    <ol aria-label="Project architecture">{nodes.map((node,index)=><li key={node}><span>{String(index+1).padStart(2,'0')}</span>{node}</li>)}</ol>
+  </div>
+}
+
+export function ProjectCard({project,compact=false}: {project:Project; compact?:boolean}) {
+  const Title = compact ? 'h3' : 'h2'
   return <article className="project-card">
-    {project.image ? <Image width={project.image.width} height={project.image.height} src={project.image.src} alt={project.image.alt}/> : <div className="project-cover">{project.architecture?.length ? <ArchitectureSteps nodes={project.architecture}/> : <Terminal size={36}/>}</div>}
-    <div className="project-body"><p className="eyebrow">{project.categories.join(' / ')} · {project.status}</p><h2>{project.title}</h2><p>{project.summary}</p><p>{project.contribution}</p>
-    <div className="tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
-    <div className="actions"><Link prefetch={false} className="text-link" href={'/projects/'+project.slug}>View case study <ArrowRight size={16}/></Link>{project.source && <a className="text-link" href={project.source}>GitHub</a>}{project.demo && <a className="text-link" href={project.demo}>View demo</a>}</div></div>
+    <div className="project-cover"><ProjectVisual project={project}/></div>
+    <div className="project-body">
+      <p className="eyebrow">{project.categories.slice(0,2).join(' · ')}</p>
+      <Title>{project.title}</Title>
+      <p>{project.summary}</p>
+      {!compact && <p className="meta">{project.status}</p>}
+      <div className="tags">{project.stack.map(item=><span key={item}>{item}</span>)}</div>
+      <div className="actions"><Link prefetch={false} className="text-link" href={'/projects/'+project.slug}>View case study <ArrowRight size={16} aria-hidden/></Link>
+        {project.source && <a className="text-link" href={project.source}>GitHub <ArrowUpRight size={14} aria-hidden/></a>}
+        {project.demo && <a className="text-link" href={project.demo}>View demo <ArrowUpRight size={14} aria-hidden/></a>}
+      </div>
+    </div>
   </article>
 }
