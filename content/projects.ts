@@ -5,9 +5,48 @@ export const cvDemo='https://www.linkedin.com/posts/pritom-sarker-9060b718b_recr
 
 export const selectedProjects: readonly Project[] = [
   {
+    slug:'tasin-enterprise',
+    title:'TASIN Enterprise',
+    summary:'A rental operations platform for vehicle availability, trip assignments, customer accounts and financial reporting.',
+    contribution:'Built the rental management workflows, finance and reporting features, permissions, and notification integrations.',
+    categories:['Backend','Business Software','Full-Stack'],
+    stack:['Python','Django','Next.js','TypeScript','PostgreSQL'],
+    status:'Deployed project',
+    featured:true,
+    source:'https://github.com/vextoriondev/Rent-A-Car-server',
+    frontendSource:'https://github.com/vextoriondev/Rent-A-Car-client',
+    demo:'https://drive.google.com/file/d/1zAqlSKq9xeJUk4Wv1p83QTN6mFKD36uI/view?usp=drivesdk',
+    videoPreview:'https://drive.google.com/file/d/1zAqlSKq9xeJUk4Wv1p83QTN6mFKD36uI/preview',
+    architecture:['Next.js frontend on Vercel','Django backend on Railway','PostgreSQL application data'],
+    sections:[
+      {heading:'Business problem',markdown:'Rental operations need to coordinate vehicles, drivers and trips while tracking what clients, drivers and vehicle owners owe or are owed.'},
+      {heading:'Rental operations',markdown:'Manage vehicle availability, trip assignments, and records for clients, drivers and vehicle owners in one system.'},
+      {heading:'Finance and reporting',markdown:'Track driver salaries and advances, owner payments, fuel and garage expenses, and customer dues. Financial ledgers, invoices and payment tracking support income, expense and profit-and-loss reporting.'},
+      {heading:'Access and notifications',markdown:'Role-based access controls protect operational records. Staff can upload vehicle and driver documents, and SMS and email workflows send updates for trip assignments and financial transactions.'},
+    ],
+  },
+  {
+    slug:'zivnass-football-analytics',
+    title:'Zivnass Football Live Analytics',
+    summary:'A Python data pipeline and Streamlit dashboard for live match statistics, historical fixtures and prediction outputs.',
+    contribution:'Built the live data collection pipeline, prepared training data and helped integrate model outputs with dashboard statistics.',
+    categories:['AI & ML','Automation','Data Engineering'],
+    stack:['Python','Selenium','Playwright','Pandas','Streamlit','Machine Learning'],
+    status:'Public source',
+    featured:true,
+    source:github+'Football-prediction-System-Automation-Machine-Learning-',
+    architecture:['Live match statistics and historical data','Concurrent collection and CSV processing','Prediction outputs and Streamlit dashboard'],
+    sections:[
+      {heading:'Problem',markdown:'Live fixtures change independently. An analytical dashboard needs to associate updates with the correct match and keep recent events available alongside historical data.'},
+      {heading:'Data collection',markdown:'The pipeline detects live matches, monitors multiple fixtures concurrently and saves minute-by-minute events and statistics in structured CSV files. Historical head-to-head data adds context to live analysis.'},
+      {heading:'Dashboard and predictions',markdown:'I worked on matching commentary to fixtures, displaying live information in Streamlit, preparing training data and integrating prediction outputs for goals and match events.'},
+    ],
+  },
+
+  {
     slug:'cv-comparison-tool', title:'CV Comparison Tool',
     summary:'Turns uploaded resumes into structured candidate records and job-fit recommendations for recruiter review.',
-    contribution:'Built and presented the CV comparison workflow as a project at Maxwell Stamp Ltd.',
+    contribution:'Independently built CV comparison and formatting tools and contributed to the team-developed parser at Maxwell Stamp Ltd.',
     categories:['Backend','REST APIs','AI & ML','Business Software'],
     stack:['Python','Django REST Framework','OCR','Next.js'], status:'Public demo', date:'2025-11-09', featured:true,
     demo:cvDemo,
@@ -15,6 +54,7 @@ export const selectedProjects: readonly Project[] = [
     sections:[
       {heading:'Requirements',markdown:'Recruiters needed a way to compare resumes against job requirements while retaining a readable record of each assessment. Documents arrived as PDFs and images, so the workflow had to account for scanned inputs.'},
       {heading:'System design',markdown:'Django REST Framework handles document upload and archival. OCR extracts readable text and the workflow maps it into structured fields. A generative model produces job-fit recommendations with scoring rationale. Next.js presents the results and supports DOCX exports.'},
+      {heading:'Parsing and formatting',markdown:'The team-developed parser extracts qualifications, employment history and technical skills. I built a formatting tool that converts candidate information into World Bank-format Word documents and helped connect the tools so recruitment teams could reuse extracted information.'},
       {heading:'Technical trade-offs',markdown:'OCR makes scanned input usable, but recognition errors can change extracted details. The dashboard makes the scoring rationale available for recruiter review. The public demo uses mock or anonymized documents.'},
       {heading:'Scope and limitations',markdown:'The linked demo establishes the workflow. A representative evaluation dataset, independent model-quality results and current deployment details are outside the publicly documented scope.'},
     ],
@@ -30,6 +70,7 @@ export const selectedProjects: readonly Project[] = [
     sections:[
       {heading:'Requirements',markdown:'Staff need to update fleet availability, fares and bilingual descriptions as inventory changes. The public website presents vehicles for rental and keeps sales listings in a separate workflow.'},
       {heading:'Data model and access',markdown:'Payload provides separate collections for rental vehicles, rental inquiries, sales vehicles and purchase inquiries. PostgreSQL stores content and records. Editors handle inventory and inquiry status. Super administrators manage users and can remove inquiries.'},
+      {heading:'Public site and staff workflow',markdown:'Visitors browse rental and sales listings in either supported language and submit the corresponding inquiry. Staff maintain availability and descriptions in the editorial interface and follow up through its inquiry queues.'},
       {heading:'Technical trade-offs',markdown:'The inquiry queue keeps leads inside the admin workflow. Changes to content do not require a redeploy. Migration and seed steps are separate so ongoing content edits can be preserved.'},
       {heading:'Verification',markdown:'The public README documents type checking, an isolated database schema for testing, and the migration path for Vercel. Customer records and operational metrics are outside the scope of this case study.'},
     ],
