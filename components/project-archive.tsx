@@ -4,6 +4,8 @@ import {LayoutGroup,motion,useReducedMotion} from 'motion/react'
 import {categories,type Project} from '@/content/portfolio'
 import {ProjectCard} from '@/components/ui'
 
+const featuredCategories = [['','All Projects'],['Backend','Backend'],['Automation','Automation'],['AI & ML','AI & ML'],['Business Software','Business Software'],['Data Engineering','Data Analytics']] as const
+
 export function ProjectArchive({projects}: {projects:readonly Project[]}) {
   const params=useSearchParams()
   const reduced=useReducedMotion()
@@ -24,6 +26,9 @@ export function ProjectArchive({projects}: {projects:readonly Project[]}) {
     return haystack.includes(query.trim().toLowerCase()) && (!category || project.categories.some(item=>item===category)) && (!technology || project.stack.includes(technology))
   }).sort((a,b)=>sort==='date' ? (b.date??'').localeCompare(a.date??'') : Number(Boolean(b.featured))-Number(Boolean(a.featured)))
   return <>
+    <div className="category-tabs" role="group" aria-label="Project categories">
+      {featuredCategories.map(([value,label])=><button key={label} type="button" aria-pressed={category===value} onClick={()=>update('category',value)}>{label}</button>)}
+    </div>
     <div className="filters" role="search" aria-label="Project filters">
       <label>Search projects<input type="search" value={query} onChange={event=>update('q',event.target.value)} placeholder="Name, topic or technology"/></label>
       <label>Category<select value={category} onChange={event=>update('category',event.target.value)}><option value="">All categories</option>{categories.map(item=><option key={item}>{item}</option>)}</select></label>
