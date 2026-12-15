@@ -7,13 +7,13 @@ import {profile} from '@/content/portfolio'
 import {siteUrl,safeJson} from '@/lib/site'
 import './globals.css'
 
-const description='Pritom Sarker, Python and Backend Developer. APIs, database-driven applications, automation and practical AI.'
+const description=profile.introduction
 export const metadata: Metadata = {
   metadataBase:siteUrl,
-  title:{default:'Pritom Sarker | Python & Backend Developer',template:'%s | Pritom Sarker'},
+  title:{default:profile.name+' | '+profile.role,template:'%s | Pritom Sarker'},
   description,
   alternates:siteUrl ? {canonical:siteUrl} : undefined,
-  openGraph:{title:'Pritom Sarker | Python & Backend Developer',description,type:'website',images:['/opengraph-image']},
+  openGraph:{title:profile.name+' | '+profile.role,description,type:'website',images:['/opengraph-image']},
   twitter:{card:'summary_large_image'},
 }
 export default function RootLayout({children}: {children:React.ReactNode}) {
