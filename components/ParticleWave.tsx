@@ -28,6 +28,7 @@ export function ParticleWave() {
   const [failed, setFailed] = useState(false)
   const [snapshot, setSnapshot] = useState(false)
   const [quality, setQuality] = useState(0)
+  const [reduced, setReduced] = useState(true)
 
   useEffect(() => {
     const target = container.current
@@ -36,16 +37,23 @@ export function ParticleWave() {
     const mode = new URLSearchParams(location.search).get('wave')
     const fixedTime = mode === 'snapshot'
     let inView = false
-    let canRender = false
+    let initialized = false
+    let canRender: boolean | undefined
     const update = () => {
-      setEnabled((canRender && !motion.matches) || fixedTime)
+      if (initialized && inView && !motion.matches && !fixedTime) {
+        canRender ??= mode === 'animate' || hasHardwareWebGL()
+      }
+      const useWebGL = (!motion.matches && canRender === true) || fixedTime
+      setEnabled(useWebGL)
+      if (!useWebGL) setReady(false)
+      setReduced(motion.matches)
       setVisible(inView && !document.hidden)
       setQuality(innerWidth >= 1440 ? 3 : innerWidth >= 1024 ? 2 : innerWidth >= 768 ? 1 : 0)
       setSnapshot(fixedTime)
     }
     const observer = new IntersectionObserver(([entry]) => {inView = entry.isIntersecting; update()})
     observer.observe(target)
-    const timer = window.setTimeout(() => {canRender = mode === "animate" || (!motion.matches && !fixedTime && hasHardwareWebGL()); update()}, fixedTime ? 0 : 1000)
+    const timer = window.setTimeout(() => {initialized = true; update()}, fixedTime ? 0 : 1000)
     update()
     document.addEventListener('visibilitychange', update)
     window.addEventListener('resize', update)
@@ -59,11 +67,13 @@ export function ParticleWave() {
     }
   }, [])
 
-  return <div className="wave" ref={container} data-wave={enabled && ready && !failed ? 'webgl' : 'fallback'}>
+  const moving = visible && !paused && !reduced && !snapshot
+  const webGL = enabled && ready && !failed
+  return <div className="wave" ref={container} data-wave={webGL ? 'webgl' : 'fallback'} data-wave-motion={moving ? 'running' : 'paused'}>
     <div className="wave-static" aria-hidden="true"/>
     {enabled && !failed && <div className="wave-canvas" aria-hidden="true">
-      <WaveScene active={visible && !paused && !snapshot} quality={quality} onReady={() => setReady(true)} onFailure={() => setFailed(true)}/>
+      <WaveScene active={moving} quality={quality} onReady={() => setReady(true)} onFailure={() => setFailed(true)}/>
     </div>}
-    {enabled && ready && !failed && !snapshot && <button className="wave-toggle" type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? 'Play particle wave' : 'Pause particle wave'}>{paused ? <Play size={15}/> : <Pause size={15}/>}</button>}
+    {!reduced && !snapshot && <button className="wave-toggle" type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? 'Play particle wave' : 'Pause particle wave'}>{paused ? <Play size={15}/> : <Pause size={15}/>}</button>}
   </div>
 }
