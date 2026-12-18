@@ -4,21 +4,21 @@ import {GeistMono} from 'geist/font/mono'
 import {Nav} from '@/components/nav'
 import {Footer} from '@/components/ui'
 import {profile} from '@/content/portfolio'
-import {siteUrl,safeJson} from '@/lib/site'
+import {publicSiteUrl,safeJson} from '@/lib/site'
 import './globals.css'
 
 const description=profile.introduction
 export const metadata: Metadata = {
-  metadataBase:siteUrl,
+  metadataBase:publicSiteUrl,
   title:{default:profile.name+' | '+profile.role,template:'%s | Pritom Sarker'},
   description,
-  alternates:siteUrl ? {canonical:siteUrl} : undefined,
+  alternates:{canonical:publicSiteUrl},
   openGraph:{title:profile.name+' | '+profile.role,description,type:'website',images:['/opengraph-image']},
   twitter:{card:'summary_large_image'},
 }
 export default function RootLayout({children}: {children:React.ReactNode}) {
   return <html lang="en" className={GeistSans.variable+' '+GeistMono.variable}><body id="top">
     <a href="#main" className="skip-link">Skip to content</a><Nav/><main id="main">{children}</main><Footer/>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson({'@context':'https://schema.org','@type':'Person',name:profile.name,jobTitle:profile.role,url:siteUrl?.href,sameAs:[profile.github,profile.linkedin].filter(Boolean)})}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson({'@context':'https://schema.org','@type':'Person',name:profile.name,jobTitle:profile.role,url:publicSiteUrl.href,sameAs:[profile.github,profile.linkedin].filter(Boolean)})}}/>
   </body></html>
 }

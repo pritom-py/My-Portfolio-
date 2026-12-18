@@ -24,7 +24,8 @@ export function ProjectArchive({projects}: {projects:readonly Project[]}) {
   const results=projects.filter(project=>{
     const haystack=[project.title,project.summary,project.contribution,...project.stack,...project.categories].join(' ').toLowerCase()
     return haystack.includes(query.trim().toLowerCase()) && (!category || project.categories.some(item=>item===category)) && (!technology || project.stack.includes(technology))
-  }).sort((a,b)=>sort==='date' ? (b.date??'').localeCompare(a.date??'') : Number(Boolean(b.featured))-Number(Boolean(a.featured)))
+  })
+  if (sort==='date') results.sort((a,b)=>(b.date??'').localeCompare(a.date??''))
   return <>
     <div className="category-tabs" role="group" aria-label="Project categories">
       {featuredCategories.map(([value,label])=><button key={label} type="button" aria-pressed={category===value} onClick={()=>update('category',value)}>{label}</button>)}

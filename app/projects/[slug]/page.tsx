@@ -6,7 +6,7 @@ import {ArchitectureSteps,PageHeading,ProjectCard,ProjectVisual} from '@/compone
 import {ProjectVideo} from '@/components/project-video'
 import {Markdown} from '@/components/markdown'
 import {SectionTitle} from '@/components/portfolio-design'
-import {metadata as pageMetadata,safeJson,siteUrl} from '@/lib/site'
+import {metadata as pageMetadata,publicSiteUrl,safeJson} from '@/lib/site'
 
 type Props={params:Promise<{slug:string}>}
 export function generateStaticParams(){return projects.map(({slug})=>({slug}))}
@@ -22,14 +22,26 @@ export default async function CaseStudy({params}:Props) {
   if(!project) notFound()
   const related=projects.filter(item=>item.slug!==slug && item.categories.some(category=>project.categories.includes(category))).slice(0,3)
 
+  const projectMetadata = {
+    '@context':'https://schema.org',
+    '@type':project.source ? 'SoftwareSourceCode' : project.liveUrl ? 'SoftwareApplication' : 'CreativeWork',
+    name:project.title,
+    description:project.summary,
+    codeRepository:project.source,
+    url:new URL('/projects/'+slug,publicSiteUrl).href,
+    sameAs:project.liveUrl,
+  }
+
   return <div className="shell interior case-study">
-    <Link className="text-link" href="/projects">All projects</Link>
+    <Link prefetch={false} className="text-link" href="/projects">All projects</Link>
     <PageHeading eyebrow={project.categories.join(' / ')} title={project.title} description={project.summary} visual={<div className="case-hero-art"><ProjectVisual project={project}/></div>}>
       <div className="tags">{project.stack.map(item=><span key={item}>{item}</span>)}</div>
       <div className="actions">
-        {project.source && <a className="button" href={project.source}>{project.frontendSource ? 'Backend source' : 'Source code'} <ArrowUpRight size={15} aria-hidden/></a>}
-        {project.frontendSource && <a className="button" href={project.frontendSource}>Frontend source <ArrowUpRight size={15} aria-hidden/></a>}
-        {project.demo && <a className="button primary" href={project.videoPreview ? '#project-video' : project.demo}>{project.videoPreview?'Watch overview':'View demo'}</a>}
+        {project.source && <a className="button" href={project.source} target="_blank" rel="noopener noreferrer">{project.frontendSource ? 'Backend source' : 'Source code'} <ArrowUpRight size={15} aria-hidden/></a>}
+        {project.frontendSource && <a className="button" href={project.frontendSource} target="_blank" rel="noopener noreferrer">Frontend source <ArrowUpRight size={15} aria-hidden/></a>}
+        {project.videoPreview && project.demo && <a className="button primary" href="#project-video">Watch Demo</a>}
+        {!project.videoPreview && project.demo && <a className="button primary" href={project.demo} target="_blank" rel="noopener noreferrer">View demo <ArrowUpRight size={15} aria-hidden/></a>}
+        {project.liveUrl && <a className="button primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit Live Website <ArrowUpRight size={15} aria-hidden/></a>}
       </div>
     </PageHeading>
     <section className="panel"><p className="eyebrow">{project.status}</p><h2>My contribution</h2><p>{project.contribution}</p></section>
@@ -37,6 +49,6 @@ export default async function CaseStudy({params}:Props) {
     {project.architecture?.length ? <section className="section panel"><h2>System architecture</h2><ArchitectureSteps nodes={project.architecture}/></section> : null}
     <div className="section case-sections">{project.sections.map(section=><section className="panel" key={section.heading}><h2>{section.heading}</h2><Markdown source={section.markdown}/></section>)}</div>
     {related.length>0 && <section className="section"><SectionTitle title="Related Projects"/><div className="project-grid">{related.map(item=><ProjectCard key={item.slug} project={item} compact/>)}</div></section>}
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson({'@context':'https://schema.org','@type':'SoftwareSourceCode',name:project.title,description:project.summary,codeRepository:project.source,url:siteUrl ? new URL('/projects/'+slug,siteUrl).href : undefined})}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson(projectMetadata)}}/>
   </div>
 }

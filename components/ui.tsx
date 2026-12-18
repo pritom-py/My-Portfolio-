@@ -48,7 +48,7 @@ export function ArchitectureSteps({nodes}:{nodes:readonly string[]}) {
 
 export function ProjectVisual({project}: {project:Project}) {
   if(project.image) return <Image className="project-image" width={project.image.width} height={project.image.height} src={project.image.src} alt={project.image.alt} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"/>
-  const nodes = project.architecture?.slice(0,3) ?? project.stack.slice(0,3)
+  const nodes = project.cardArchitecture ?? project.architecture?.slice(0,3) ?? project.stack.slice(0,3)
   return <div className="project-diagram">
     <div><Database size={15} aria-hidden/> Project architecture</div>
     <ol aria-label="Project architecture">{nodes.map((node,index)=><li key={node}><span>{String(index+1).padStart(2,'0')}</span>{node}</li>)}</ol>
@@ -56,18 +56,20 @@ export function ProjectVisual({project}: {project:Project}) {
 }
 
 export function ProjectCard({project,compact=false}: {project:Project; compact?:boolean}) {
+  const stack = project.stack.slice(0,6)
   const Title = compact ? 'h3' : 'h2'
   return <article className="project-card">
-    <div className="project-cover"><ProjectVisual project={project}/></div>
+    <div className={project.cardArchitecture ? "project-cover project-cover-compact" : "project-cover"}><ProjectVisual project={project}/></div>
     <div className="project-body">
       <p className="eyebrow">{project.categories.slice(0,2).join(' · ')}</p>
       <Title>{project.title}</Title>
       <p>{project.summary}</p>
       {!compact && <p className="meta">{project.status}</p>}
-      <div className="tags">{project.stack.map(item=><span key={item}>{item}</span>)}</div>
+      <div className="tags">{stack.map(item=><span key={item}>{item}</span>)}</div>
       <div className="actions"><Link prefetch={false} className="text-link" href={'/projects/'+project.slug}>View case study <ArrowRight size={16} aria-hidden/></Link>
-        {project.source && <a className="text-link" href={project.source}>GitHub <ArrowUpRight size={14} aria-hidden/></a>}
-        {project.demo && <a className="text-link" href={project.demo}>View demo <ArrowUpRight size={14} aria-hidden/></a>}
+        {project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} aria-hidden/></a>}
+        {project.demo && <a className="text-link" href={project.demo} target="_blank" rel="noopener noreferrer">{project.videoPreview ? 'Watch Demo' : 'View demo'} <ArrowUpRight size={14} aria-hidden/></a>}
+        {project.liveUrl && <a className="text-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit Live Website <ArrowUpRight size={14} aria-hidden/></a>}
       </div>
     </div>
   </article>

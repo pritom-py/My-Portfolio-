@@ -137,3 +137,152 @@ test('contact validation and available submission flow',async ({page})=>{
     await expect(form.getByRole('link',{name:'Open email draft'})).toHaveAttribute('href',/^mailto:pritomsarker406@gmail.com\?subject=Project%20Inquiry/)
   }
 })
+
+const projectOrder = [
+  'Voxora AI',
+  'TASIN Enterprise',
+  'Pizzora — Restaurant Management & POS System',
+  'Zivnass Football Live Analytics',
+  'Saad Suhaib Sunnah Shop',
+  'CV Comparison Tool',
+  'Rent-a-Car Management Platform',
+  'QueryMind',
+  'Project Data Extraction',
+]
+
+const integratedProjects = [
+  {slug:'voxora-ai', search:'Voxora', technology:'Pipecat', title:projectOrder[0]},
+  {slug:'pizzora-restaurant', search:'Pizzora', technology:'Socket.IO', title:projectOrder[2]},
+  {slug:'saad-suhaib-sunnah-shop', search:'Saad Suhaib', technology:'Prisma ORM', title:projectOrder[4]},
+]
+
+test('project priority, homepage disclosure, search and technology filters',async ({page})=>{
+  await page.goto('/')
+  const featured=page.locator('#featured-projects')
+  await expect(featured.locator(':scope > .project-grid h3')).toHaveText(projectOrder.slice(0,6))
+  const additional=featured.locator('.more-projects')
+  await expect(additional.locator('h3').first()).toBeHidden()
+  await additional.locator('summary').click()
+  await expect(additional.locator('h3')).toHaveText(projectOrder.slice(6))
+  await featured.getByRole('link',{name:'View All Projects'}).click()
+  const cards=page.locator('.project-card h2')
+  await expect(cards).toHaveText(projectOrder)
+  await expect(page.getByRole('status')).toHaveText('9 projects')
+
+  await page.getByLabel('Sort by').selectOption('date')
+  await expect(cards).toHaveText([
+    projectOrder[6],projectOrder[7],projectOrder[5],projectOrder[8],
+    projectOrder[0],projectOrder[1],projectOrder[2],projectOrder[3],projectOrder[4],
+  ])
+  await page.getByLabel('Sort by').selectOption('featured')
+  await expect(cards).toHaveText(projectOrder)
+
+  const search=page.getByRole('searchbox',{name:'Search projects'})
+  const technology=page.getByLabel('Technology')
+  for(const project of integratedProjects){
+    await search.fill(project.search)
+    await expect(cards).toHaveText([project.title])
+    await search.clear()
+    await technology.selectOption(project.technology)
+    await expect(cards).toHaveText([project.title])
+    await technology.selectOption('')
+  }
+  await page.getByRole('combobox',{name:'Category',exact:true}).selectOption('Business Software')
+  await expect(cards).toHaveText([projectOrder[1],projectOrder[2],projectOrder[4],projectOrder[5],projectOrder[6]])
+})
+
+test('new case studies, external actions, structured data and sitemap',async ({page,request})=>{
+  const siteOrigin=process.env.SITE_URL || 'https://my-protfolio-pritom.vercel.app/'
+  const voxoraRepo='https://github.com/pritom-py/Voxora_AI'
+  const sunnahRepo='https://github.com/pritom-py/saad-suhaib-sunnah-shop'
+  const pizzoraSite='https://www.pizzora.bd/'
+  const sunnahSite='https://saad-suhaib-sunnah-shop.vercel.app/'
+  await page.goto('/projects')
+  const card=(title:string)=>page.locator('.project-card').filter({has:page.getByRole('heading',{name:title,exact:true})})
+  await expect(card(projectOrder[0]).getByRole('link',{name:'GitHub'})).toHaveAttribute('href',voxoraRepo)
+  await expect(card(projectOrder[0]).getByRole('link',{name:'Watch Demo'})).toHaveAttribute('href',/1Kiirr9SoNt4hU67vRIdsMRJ7KVO9sxlG/)
+  await expect(card(projectOrder[2]).getByRole('link')).toHaveCount(2)
+  await expect(card(projectOrder[2]).getByRole('link',{name:'Visit Live Website'})).toHaveAttribute('href',pizzoraSite)
+  await expect(card(projectOrder[4]).getByRole('link',{name:'GitHub'})).toHaveAttribute('href',sunnahRepo)
+  await expect(card(projectOrder[4]).getByRole('link',{name:'Visit Live Website'})).toHaveAttribute('href',sunnahSite)
+
+  for(const project of integratedProjects){
+    const path='/projects/'+project.slug
+    expect((await page.goto(path))?.status()).toBe(200)
+    await expect(page.getByRole('heading',{level:1})).toHaveText(project.title)
+    await expect(page.getByRole('heading',{name:'My contribution'})).toBeVisible()
+    await expect(page.getByRole('heading',{name:'System architecture'})).toBeVisible()
+    await expect(page.getByRole('heading',{name:'Related Projects'})).toBeVisible()
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content',project.title)
+    const header=page.locator('.page-heading')
+    await expect(header.locator('.tags')).toContainText(project.technology)
+    const jsonLd=JSON.parse(await page.locator('.case-study script[type="application/ld+json"]').innerText())
+    if(project.slug==='pizzora-restaurant'){
+      await expect(header.getByRole('link')).toHaveCount(1)
+      await expect(header.getByRole('link',{name:'Visit Live Website'})).toHaveAttribute('href',pizzoraSite)
+      expect(jsonLd).toMatchObject({'@type':'SoftwareApplication',sameAs:pizzoraSite})
+      expect(jsonLd).not.toHaveProperty('codeRepository')
+    } else {
+      await expect(header.getByRole('link',{name:'Source code'})).toHaveAttribute('href',project.slug==='voxora-ai'?voxoraRepo:sunnahRepo)
+      expect(jsonLd['@type']).toBe('SoftwareSourceCode')
+    }
+    if(project.slug==='saad-suhaib-sunnah-shop') await expect(header.getByRole('link',{name:'Visit Live Website'})).toHaveAttribute('href',sunnahSite)
+    const canonical=new URL(path,siteOrigin).href
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',canonical)
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content',canonical)
+  }
+  const sitemap=await request.get('/sitemap.xml')
+  expect(sitemap.ok()).toBeTruthy()
+  const xml=await sitemap.text()
+  for(const project of integratedProjects) expect(xml).toContain('<loc>'+new URL('/projects/'+project.slug,siteOrigin).href+'</loc>')
+})
+
+test('Voxora video loads on demand and keeps the signed-out fallback available',async ({page})=>{
+  const preview='https://drive.google.com/file/d/1Kiirr9SoNt4hU67vRIdsMRJ7KVO9sxlG/preview'
+  let requests=0
+  await page.route(preview,route=>{
+    requests++
+    return route.fulfill({contentType:'text/html',body:'<title>Voxora project video</title>'})
+  })
+  for(const path of ['/','/projects/voxora-ai']){
+    await page.goto(path)
+    if(path==='/') await page.getByText('Watch the Voxora AI walkthrough',{exact:true}).click()
+    const player=page.locator('.project-video').filter({has:page.getByRole('button',{name:'Play Voxora AI overview'})})
+    await expect(player.getByRole('link',{name:'Open video in Google Drive'})).toHaveAttribute('href',/1Kiirr9SoNt4hU67vRIdsMRJ7KVO9sxlG\/view/)
+    const before=requests
+    const frame=page.locator('iframe[title="Voxora AI project overview"]')
+    await expect(frame).toHaveCount(0)
+    await player.getByRole('button',{name:'Play Voxora AI overview'}).click()
+    await expect(frame).toHaveAttribute('src',preview)
+    await expect(frame).toHaveAttribute('allowfullscreen','')
+    await expect.poll(()=>requests).toBe(before+1)
+  }
+})
+
+test('project layouts stay responsive and free of browser errors',async ({page,browserName},testInfo)=>{
+  test.setTimeout(150_000)
+  const errors:string[]=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  page.on('console',message=>{if(message.type()==='error') errors.push(message.text())})
+  const paths=['/','/projects',...integratedProjects.map(project=>'/projects/'+project.slug)]
+  for(const path of paths){
+    expect((await page.goto(path,{waitUntil:'domcontentloaded'}))?.status()).toBe(200)
+    await expect(page.getByRole('heading',{level:1})).toBeVisible()
+    if(path==='/projects') await expect(page.locator('.project-card')).toHaveCount(9)
+    for(const width of [320,390,768,1024,1440,1920]){
+      await page.setViewportSize({width,height:900})
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth),path+' at '+width).toBeLessThanOrEqual(width)
+      if(path==='/'){
+        const featured=page.locator('#featured-projects > .project-grid')
+        const columns=await featured.evaluate(grid=>getComputedStyle(grid).gridTemplateColumns.split(' ').length)
+        expect(columns).toBe(width<=730?1:width<=900?2:3)
+      }
+      if(browserName==='chromium' && (width===390 || width===1440)){
+        const section=path==='/'?page.locator('#featured-projects'):path==='/projects'?page.locator('main .project-grid'):page.locator('.case-study')
+        await page.evaluate(()=>document.fonts.ready)
+        await section.screenshot({style:'.header{visibility:hidden}',path:testInfo.outputPath((path.split('/').pop()||'homepage-projects')+'-'+width+'.png')})
+      }
+    }
+  }
+  expect(errors).toEqual([])
+})

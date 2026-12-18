@@ -279,7 +279,10 @@ input::placeholder,textarea::placeholder{color:var(--text-muted)}
 
   .project-grid,.role-preview-list{grid-template-columns:minmax(0,1fr)}
   .project-card{background:linear-gradient(155deg,#1a172c,var(--surface) 70%)}
-  .project-card .project-cover:has(.project-diagram){display:none}
+  .project-card .project-cover:not(.project-cover-compact):has(.project-diagram){display:none}
+  .project-cover-compact .project-diagram{min-height:0;padding:10px 12px}
+  .project-cover-compact .project-diagram>div{margin-bottom:6px}
+  .project-cover-compact .project-diagram li{padding-block:3px}
   .project-body h2,.project-body h3{margin-block:8px 5px}
   .project-body .tags{margin-block:10px 9px}
   .project-body .actions{gap:3px 12px;width:100%}

@@ -28,6 +28,8 @@ export type Project = {
   frontendSource?: string
   demo?: string
   videoPreview?: string
+  liveUrl?: string
+  cardArchitecture?: readonly string[]
   image?: {src: string; alt: string; width: number; height: number}
   architecture?: readonly string[]
   sections: readonly {heading: string; markdown: string}[]

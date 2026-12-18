@@ -26,9 +26,9 @@ const process = [
 ]
 
 export default function Home() {
-  const selectedProjects = featuredProjects.slice(0,3)
+  const selectedProjects = featuredProjects.slice(0,6)
   const moreProjects = projects.filter(project=>!selectedProjects.includes(project))
-  const walkthrough = featuredProjects.find(project=>project.slug==='tasin-enterprise')
+  const walkthroughs = selectedProjects.filter(project=>project.videoPreview && project.demo)
   return <div className="shell portfolio-home">
     <section className="portrait-hero" aria-labelledby="hero-title">
       <HeroRain/>
@@ -84,10 +84,10 @@ export default function Home() {
         <summary className="button">More Projects</summary>
         <div className="project-grid">{moreProjects.map(project=><ProjectCard key={project.slug} project={project} compact/>)}</div>
       </details>}
-      {walkthrough?.videoPreview && walkthrough.demo && <details className="panel home-walkthrough">
-        <summary>Watch the TASIN Enterprise walkthrough</summary>
-        <ProjectVideo title={walkthrough.title} preview={walkthrough.videoPreview} href={walkthrough.demo}/>
-      </details>}
+      {walkthroughs.map(project=>project.videoPreview && project.demo && <details className="panel home-walkthrough" key={project.slug}>
+        <summary>Watch the {project.title} walkthrough</summary>
+        <ProjectVideo title={project.title} preview={project.videoPreview} href={project.demo}/>
+      </details>)}
     </section>
 
     <section className="home-section" data-reveal>
